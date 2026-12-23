@@ -1,0 +1,219 @@
+{
+  "appVersion": "1.0",
+  "banner": {
+    "bn": "SEBI নিয়ম (২০২৬): এটি একটি শিক্ষামূলক অ্যাপ। লাইভ ট্রেডিংয়ের আগে পেপার ট্রেডিং ও রিস্ক ম্যানেজমেন্ট শিখুন।",
+    "hi": "SEBI नियम (2026): यह एक एजुकेशनल ऐप है। लाइव ट्रेडिंग से पहले पेपर ट्रेडिंग और रिस्क मैनेजमेंट सीखें।",
+    "en": "SEBI Rule (2026): Educational app only. Practice paper trading & risk management before risking real money."
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "tag": "Beginner",
+      "title": {
+        "bn": "অধ্যায় ১: শেয়ার মার্কেট কী এবং কীভাবে কাজ করে?",
+        "hi": "अध्याय 1: शेयर मार्केट क्या है और कैसे काम करता है?",
+        "en": "Chapter 1: What is the Share Market & How It Works?"
+      },
+      "content": {
+        "bn": "শেয়ার মার্কেট হলো এমন একটি ডিজিটাল বাজার যেখানে সাধারণ মানুষ বড় কোম্পানিগুলোর (যেমন TCS, Reliance, HDFC) মালিকানার ছোট অংশ বা 'শেয়ার' কিনতে ও বিক্রি করতে পারে। ভারতে দুটি প্রধান এক্সচেঞ্জ আছে—NSE (Nifty 50) এবং BSE (Sensex)। শুরু করার জন্য আপনার একটি Demat ও Trading অ্যাকাউন্ট প্রয়োজন।",
+        "hi": "शेयर मार्केट एक डिजिटल बाजार है जहाँ आम लोग बड़ी कंपनियों (जैसे TCS, Reliance, HDFC) के हिस्से या 'शेयर' खरीद और बेच सकते हैं। भारत में दो मुख्य एक्सचेंज हैं—NSE (Nifty 50) और BSE (Sensex)। शुरुआत के लिए आपके पास Demat और Trading अकाउंट होना चाहिए।",
+        "en": "The stock market is a digital marketplace where you can buy and sell small ownership pieces ('shares') of public companies like TCS, Reliance, or HDFC. India has two primary exchanges: NSE (Nifty 50) and BSE (Sensex). To begin, you need a Demat and Trading account with a SEBI-registered broker."
+      }
+    },
+    {
+      "id": "ch2",
+      "tag": "Core",
+      "title": {
+        "bn": "অধ্যায় ২: ফান্ডামেন্টাল বনাম টেকনিক্যাল অ্যানালাইসিস",
+        "hi": "अध्याय 2: फंडामेंटल बनाम टेक्निकल एनालिसिस",
+        "en": "Chapter 2: Fundamental vs Technical Analysis"
+      },
+      "content": {
+        "bn": "ফান্ডামেন্টাল অ্যানালাইসিসে কোম্পানির ব্যবসা, লাভ, ঋণ (Debt), PE Ratio এবং ROE দেখা হয়—এটি দীর্ঘমেয়াদী ইনভেস্টিংয়ের জন্য সেরা। অন্যদিকে টেকনিক্যাল অ্যানালাইসিসে চার্ট, ক্যান্ডেলস্টিক প্যাটার্ন, সাপোর্ট-রেজিস্ট্যান্স ও ভলিউম দেখে স্বল্পমেয়াদী ট্রেডিং (Swing/Intraday) করা হয়।",
+        "hi": "फंडामेंटल एनालिसिस में कंपनी का बिजनेस, मुनाफा, कर्ज (Debt), PE Ratio और ROE देखा जाता है—यह लॉन्ग-टर्म इन्वेस्टिंग के लिए बेस्ट है। वहीं टेक्निकल एनालिसिस में चार्ट, कैंडलस्टिक पैटर्न, सपोर्ट-रेजिस्टेंस और वॉल्यूम देखकर शॉर्ट-टर्म ट्रेडिंग की जाती है।",
+        "en": "Fundamental analysis studies a company's business, revenue, profit, debt, P/E ratio, and ROE—ideal for long-term investing. Technical analysis studies price charts, candlestick patterns, support/resistance, and volume for short-term swing or intraday trading."
+      }
+    },
+    {
+      "id": "ch3",
+      "tag": "Risk & F&O",
+      "title": {
+        "bn": "অধ্যায় ৩: F&O ট্রেডিং, ১% রিস্ক রুল ও STT বাস্তবতা",
+        "hi": "अध्याय 3: F&O ट्रेडिंग, 1% रिस्क रूल और STT की सच्चाई",
+        "en": "Chapter 3: F&O Trading, 1% Risk Rule & STT Reality"
+      },
+      "content": {
+        "bn": "SEBI-র ডেটা অনুযায়ী প্রায় ৮৮% রিটেল F&O ট্রেডার লোকসান করে। তাই কোনো একটি ট্রেডে কখনোই মোট ক্যাপিটালের ১%-২%-এর বেশি রিস্ক নেবেন না এবং সবসময় স্টপ-লস ব্যবহার করবেন। ২০২৬ সালে ফিউচার্স ও অপশনসে STT এবং চার্জ অনেক বেড়েছে, তাই ওভার-ট্রেডিং এড়িয়ে চলুন।",
+        "hi": "SEBI के डेटा के अनुसार लगभग 88% रिटेल F&O ट्रेडर्स को नुकसान होता है। इसलिए किसी भी एक ट्रेड में अपनी कुल पूंजी का 1%-2% से ज्यादा रिस्क न लें और हमेशा स्टॉप-लॉस लगाएं। 2026 में F&O पर STT काफी बढ़ गया है, इसलिए ओवर-ट्रेडिंग से बचें।",
+        "en": "According to SEBI data, nearly 88% of retail F&O traders lose money. Never risk more than 1%–2% of your total capital on a single trade, and always use a strict Stop-Loss. With higher 2026 STT charges on Futures & Options, avoid over-trading."
+      }
+    },
+    {
+      "id": "ch4",
+      "tag": "Wealth",
+      "title": {
+        "bn": "অধ্যায় ৪: মিউচুয়াল ফান্ড, SIP ও কম্পাউন্ডিংয়ের জাদু",
+        "hi": "अध्याय 4: म्यूचुअल फंड, SIP और कंपाउंडिंग का जादू",
+        "en": "Chapter 4: Mutual Funds, SIP & Power of Compounding"
+      },
+      "content": {
+        "bn": "যদি প্রতিদিন মার্কেট দেখার সময় না থাকে, তবে Nifty 50 Index Fund বা Flexi-Cap Mutual Fund-এ মাসিক SIP শুরু করুন। মাসে মাত্র ₹৫,০০০ করে ১২% হারে ৩০ বছর ইনভেস্ট করলে মোট জমানো ₹১৮ লক্ষ টাকা বেড়ে প্রায় ₹১.৭৬ কোটি হতে পারে।",
+        "hi": "अगर रोज मार्केट देखने का समय नहीं है, तो Nifty 50 Index Fund या Flexi-Cap Mutual Fund में मासिक SIP शुरू करें। हर महीने सिर्फ ₹5,000, 12% रिटर्न पर 30 साल निवेश करने से ₹18 लाख की रकम लगभग ₹1.76 करोड़ बन सकती है।",
+        "en": "If you cannot track the market daily, start a monthly SIP in a Nifty 50 Index Fund or Flexi-Cap Mutual Fund. Investing ₹5,000/month for 30 years at 12% p.a. can grow ₹18 lakh invested into ~₹1.76 crore via compounding."
+      }
+    },
+    {
+      "id": "ch5",
+      "tag": "Crypto",
+      "title": {
+        "bn": "অধ্যায় ৫: ক্রিপ্টোকারেন্সি ও ভারতের ট্যাক্স নিয়ম",
+        "hi": "अध्याय 5: क्रिप्टोकरेंसी और भारत के टैक्स नियम",
+        "en": "Chapter 5: Cryptocurrency & Indian Tax Rules"
+      },
+      "content": {
+        "bn": "বিটকয়েন ও ইথেরিয়াম ব্লকচেইন প্রযুক্তিতে চলে এবং ২৪x৭ ট্রেড হয়। ভারতে ক্রিপ্টো (VDA) লাভের ওপর ফ্ল্যাট ৩০% ট্যাক্স এবং প্রতিটি বিক্রয়ে ১% TDS প্রযোজ্য (ক্ষতি অন্য লাভের সাথে অ্যাডজাস্ট করা যায় না)। শুধুমাত্র FIU-IND রেজিস্টার্ড এক্সচেঞ্জ ব্যবহার করুন।",
+        "hi": "बिटकॉइन और एथेरियम ब्लॉकचेन तकनीक पर चलते हैं और 24x7 ट्रेड होते हैं। भारत में क्रिप्टो (VDA) मुनाफे पर फ्लैट 30% टैक्स और हर बिक्री पर 1% TDS लगता है (नुकसान सेट-ऑफ नहीं होता)। केवल FIU-IND रजिस्टर्ड एक्सचेंज ही उपयोग करें।",
+        "en": "Bitcoin and Ethereum run on blockchain and trade 24/7. In India, VDA (crypto) profits attract a flat 30% tax plus 1% TDS per sell transaction, with no loss set-off allowed. Always stick to FIU-IND registered exchanges."
+      }
+    }
+  ],
+  "links": [
+    {
+      "num": 1,
+      "category": "Regulator",
+      "name": "SEBI Official Portal",
+      "url": "https://www.sebi.gov.in/",
+      "desc": {
+        "bn": "ভারতের শেয়ার মার্কেটের মূল নিয়ন্ত্রক সংস্থা ও সার্কুলার।",
+        "hi": "भारत के शेयर बाजार का मुख्य नियामक और आधिकारिक नियम।",
+        "en": "Official securities market regulator of India & circulars."
+      }
+    },
+    {
+      "num": 2,
+      "category": "Exchange",
+      "name": "NSE India",
+      "url": "https://www.nseindia.com/",
+      "desc": {
+        "bn": "Nifty 50, অপশন চেইন ও অফিসিয়াল মার্কেট ডেটা।",
+        "hi": "Nifty 50, ऑप्शन चेन और आधिकारिक मार्केट डेटा।",
+        "en": "Nifty 50, Option Chain, and official Indian market data."
+      }
+    },
+    {
+      "num": 3,
+      "category": "Fundamental",
+      "name": "Screener.in",
+      "url": "https://www.screener.in/",
+      "desc": {
+        "bn": "ভারতীয় কোম্পানির ব্যালেন্স শিট, PE, ROE দেখার সেরা ফ্রি সাইট।",
+        "hi": "भारतीय कंपनियों की बैलेंस शीट, PE और ROE देखने की बेस्ट साइट।",
+        "en": "Best free tool for Indian stock balance sheets, P/E, and ROE."
+      }
+    },
+    {
+      "num": 4,
+      "category": "Charting",
+      "name": "TradingView",
+      "url": "https://in.tradingview.com/",
+      "desc": {
+        "bn": "লাইভ ক্যান্ডেলস্টিক চার্ট, ইন্ডিকেটর ও ফ্রি পেপার ট্রেডিং।",
+        "hi": "लाइव कैंडलस्टिक चार्ट, इंडिकेटर्स और फ्री पेपर ट्रेडिंग।",
+        "en": "Live candlestick charts, indicators & free paper trading."
+      }
+    },
+    {
+      "num": 5,
+      "category": "Free Course",
+      "name": "Zerodha Varsity",
+      "url": "https://zerodha.com/varsity/",
+      "desc": {
+        "bn": "সম্পূর্ণ ফ্রি স্টক মার্কেট ও ফিন্যান্স টেক্সটবুক মডিউল।",
+        "hi": "पूरी तरह फ्री स्टॉक मार्केट और फाइनेंस लर्निंग मॉड्यूल।",
+        "en": "Completely free structured stock market & finance modules."
+      }
+    },
+    {
+      "num": 6,
+      "category": "Crypto",
+      "name": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/",
+      "desc": {
+        "bn": "গ্লোবাল ক্রিপ্টো প্রাইস, মার্কেট ক্যাপ ও এক্সচেঞ্জ র‍্যাঙ্কিং।",
+        "hi": "ग्लोबल क्रिप्टो प्राइस, मार्केट कैप और एक्सचेंज रैंकिंग।",
+        "en": "Global cryptocurrency prices, market cap, and exchange rankings."
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "q": {
+        "bn": "১% রিস্ক রুল অনুযায়ী আপনার ক্যাপিটাল ₹১,০০,০০০ হলে একটি ট্রেডে সর্বোচ্চ কত টাকা রিস্ক নেবেন?",
+        "hi": "1% रिस्क रूल के अनुसार ₹1,00,000 कैपिटल पर एक ट्रेड में अधिकतम कितना रिस्क लेना चाहिए?",
+        "en": "Under the 1% Risk Rule, what is your max risk per trade on a ₹1,00,000 capital?"
+      },
+      "options": ["₹1,000", "₹5,000", "₹10,000", "₹25,000"],
+      "answer": 0
+    },
+    {
+      "q": {
+        "bn": "ভারতে ক্রিপ্টোকারেন্সি (VDA) লাভের ওপর ফ্ল্যাট কত শতাংশ ট্যাক্স দিতে হয়?",
+        "hi": "भारत में क्रिप्टोकरेंसी (VDA) मुनाफे पर फ्लैट कितने प्रतिशत टैक्स लगता है?",
+        "en": "What is the flat tax rate on Cryptocurrency (VDA) profits in India?"
+      },
+      "options": ["10%", "15%", "20%", "30%"],
+      "answer": 3
+    },
+    {
+      "q": {
+        "bn": "যদি আপনার ক্যাপিটাল ৫০% কমে যায়, তবে আগের জায়গায় ফিরতে কত % লাভ করতে হবে?",
+        "hi": "अगर आपकी पूंजी 50% कम हो जाए, तो वापस बराबरी पर आने के लिए कितने % मुनाफा चाहिए?",
+        "en": "If your trading capital drops by 50%, what percentage gain is needed to break even?"
+      },
+      "options": ["50%", "75%", "100%", "150%"],
+      "answer": 2
+    }
+  ],
+  "media": [
+    {
+      "type": "YouTube",
+      "title": "Zerodha Varsity (Official Video Series)",
+      "url": "https://www.youtube.com/@varsitybyzerodha",
+      "note": {
+        "bn": "বেসিক থেকে F&O ও পার্সোনাল ফিন্যান্স শেখার সেরা ফ্রি চ্যানেল।",
+        "hi": "बेसिक से F&O और पर्सनल फाइनेंस सीखने का बेस्ट फ्री चैनल।",
+        "en": "Best free channel for Basics, F&O, and Personal Finance."
+      }
+    },
+    {
+      "type": "Series",
+      "title": "Scam 1992: The Harshad Mehta Story",
+      "url": "https://www.imdb.com/title/tt12392504/",
+      "note": {
+        "bn": "ভারতীয় শেয়ার মার্কেটের ইতিহাস, লোভ ও সিস্টেম বোঝার মাস্টারপিস।",
+        "hi": "भारतीय शेयर बाजार का इतिहास, लालच और सिस्टम समझने के लिए बेस्ट।",
+        "en": "Must-watch Indian market history on greed, leverage, and regulation."
+      }
+    },
+    {
+      "type": "Movie",
+      "title": "The Big Short (2015)",
+      "url": "https://www.imdb.com/title/tt1596363/",
+      "note": {
+        "bn": "২০০৮-এর বিশ্ব অর্থনৈতিক মন্দা ও মার্কেট বাবল বোঝার সেরা সিনেমা।",
+        "hi": "2008 के वैश्विक आर्थिक संकट और मार्केट बबल को समझने की बेहतरीन फिल्म।",
+        "en": "Explains the 2008 financial crash, bubbles, and short selling."
+      }
+    },
+    {
+      "type": "Movie",
+      "title": "Guru (2007) / Margin Call (2011)",
+      "url": "https://www.imdb.com/title/tt1615147/",
+      "note": {
+        "bn": "ব্যবসা, শেয়ারহোল্ডার ও ওয়াল স্ট্রিটের রিস্ক ম্যানেজমেন্টের বাস্তব ছবি।",
+        "hi": "बिजनेस, शेयरहोल्डर्स और वॉल स्ट्रीट के रिस्क मैनेजमेंट की असली कहानी।",
+        "en": "Sharp lessons on business growth, ethics, and institutional risk."
+      }
+    }
+  ]
+}
