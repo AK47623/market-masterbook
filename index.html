@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Market Masterbook App</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #10b981; --accent-soft: rgba(16,185,129,0.15); --border: #334155; --danger: #ef4444;
+    }
+    body.light {
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #475569;
+      --accent: #059669; --accent-soft: rgba(5,150,105,0.12); --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; transition: 0.2s; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--accent); }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    select, button.icon-btn {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 8px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+    }
+    .banner {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 10px 12px; margin: 12px; border-radius: 8px; font-size: 0.85rem; line-height: 1.4;
+    }
+    main { padding: 0 12px 16px; max-width: 720px; margin: auto; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px;
+    }
+    h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    p { font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+    .search-box, input, textarea {
+      width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem;
+    }
+    .btn {
+      width: 100%; padding: 10px; border: none; border-radius: 8px; background: var(--accent);
+      color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; margin-top: 4px;
+    }
+    .link-card { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: inherit; }
+    .link-num {
+      min-width: 32px; height: 32px; border-radius: 8px; background: var(--accent);
+      color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .result-box {
+      margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--bg);
+      border: 1px dashed var(--accent); font-size: 0.9rem; line-height: 1.6;
+    }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 9px 12px; margin-top: 6px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer;
+    }
+    .quiz-opt.correct { background: #065f46; border-color: #10b981; color: #fff; }
+    .quiz-opt.wrong { background: #7f1d1d; border-color: #ef4444; color: #fff; }
+    .journal-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+    }
+    .profit { color: #10b981; font-weight: 700; }
+    .loss { color: #ef4444; font-weight: 700; }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px;
+    }
+    nav button {
+      background: none; border: none; color: var(--muted); font-size: 0.72rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px;
+    }
+    nav button.active { color: var(--accent); font-weight: 700; }
+    nav button span.ico { font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">📈 Market Masterbook</div>
+    <div class="controls">
+      <select id="langSelect" aria-label="Language">
+        <option value="bn">বাংলা</option>
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+      <button class="icon-btn" id="themeBtn">☀️</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner">Loading latest content...</div>
+
+  <main>
+    <!-- 1. E-BOOK -->
+    <section id="tab-ebook" class="tab-pane active">
+      <input type="text" id="bookSearch" class="search-box" placeholder="Search chapters..." />
+      <div id="chaptersList"></div>
+    </section>
+
+    <!-- 2. IMPORTANT LINKS -->
+    <section id="tab-links" class="tab-pane">
+      <div id="linksList"></div>
+    </section>
+
+    <!-- 3. LIVE MARKET NEWS -->
+    <section id="tab-news" class="tab-pane">
+      <div class="card">
+        <h2 id="newsTitle">Live Market News (Auto-Updated)</h2>
+        <div id="tv-news-container" style="min-height: 480px;"></div>
+      </div>
+    </section>
+
+    <!-- 4. PRACTICE SECTOR -->
+    <section id="tab-practice" class="tab-pane">
+      <div class="card">
+        <span class="tag">Risk Management</span>
+        <h2>1% Position Sizing Calculator</h2>
+        <div class="grid-2">
+          <input type="number" id="cap" placeholder="Capital (₹)" value="100000" />
+          <input type="number" id="riskPct" placeholder="Risk %" value="1" />
+          <input type="number" id="entry" placeholder="Entry Price (₹)" value="500" />
+          <input type="number" id="sl" placeholder="Stop Loss (₹)" value="480" />
+        </div>
+        <button class="btn" onclick="calcRisk()">Calculate Qty</button>
+        <div id="riskResult" class="result-box">Enter values & click Calculate.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Compounding</span>
+        <h2>SIP Wealth Calculator</h2>
+        <div class="grid-2">
+          <input type="number" id="sipAmt" placeholder="Monthly SIP (₹)" value="5000" />
+          <input type="number" id="sipRate" placeholder="Annual Return %" value="12" />
+        </div>
+        <input type="number" id="sipYears" placeholder="Years" value="20" />
+        <button class="btn" onclick="calcSIP()">Calculate SIP</button>
+        <div id="sipResult" class="result-box">Enter values & click Calculate.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Offline Journal</span>
+        <h2>My Trade Journal</h2>
+        <div class="grid-2">
+          <input type="text" id="jSym" placeholder="Stock / Setup" />
+          <input type="number" id="jPnl" placeholder="P&L (e.g. 1500 or -500)" />
+        </div>
+        <input type="text" id="jNote" placeholder="Lesson / Mistake note..." />
+        <button class="btn" onclick="addJournal()">Save Trade Offline</button>
+        <div id="journalList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Self-Test</span>
+        <h2>Quick Market Quiz</h2>
+        <div id="quizList"></div>
+      </div>
+    </section>
+
+    <!-- 5. VIDEO & CINEMA -->
+    <section id="tab-media" class="tab-pane">
+      <div id="mediaList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="switchTab('ebook', this)"><span class="ico">📖</span><span data-i18n="navBook">E-Book</span></button>
+    <button onclick="switchTab('links', this)"><span class="ico">🔗</span><span data-i18n="navLinks">Links</span></button>
+    <button onclick="switchTab('news', this)"><span class="ico">📰</span><span data-i18n="navNews">News</span></button>
+    <button onclick="switchTab('practice', this)"><span class="ico">🧮</span><span data-i18n="navPractice">Practice</span></button>
+    <button onclick="switchTab('media', this)"><span class="ico">🎬</span><span data-i18n="navMedia">Media</span></button>
+  </nav>
+
+  <script>
+    const UI = {
+      bn: { navBook: "ই-বুক", navLinks: "লিংকস", navNews: "নিউজ", navPractice: "প্র্যাকটিস", navMedia: "ভিডিও/সিনেমা", search: "অধ্যায় খুঁজুন..." },
+      hi: { navBook: "ई-बुक", navLinks: "लिंक्स", navNews: "न्यूज़", navPractice: "प्रैक्टिस", navMedia: "वीडियो/सिनेमा", search: "अध्याय खोजें..." },
+      en: { navBook: "E-Book", navLinks: "Links", navNews: "News", navPractice: "Practice", navMedia: "Media", search: "Search chapters..." }
+    };
+
+    let appData = null;
+    let lang = localStorage.getItem('mm_lang') || 'bn';
+    let newsLoaded = false;
+
+    const langSelect = document.getElementById('langSelect');
+    langSelect.value = lang;
+    langSelect.addEventListener('change', (e) => {
+      lang = e.target.value;
+      localStorage.setItem('mm_lang', lang);
+      renderAll();
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('mm_theme') === 'light') { document.body.classList.add('light'); themeBtn.textContent = '🌙'; }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      localStorage.setItem('mm_theme', isLight ? 'light' : 'dark');
+      themeBtn.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      if (name === 'news' && !newsLoaded) loadTradingViewNews();
+    }
+
+    function loadTradingViewNews() {
+      newsLoaded = true;
+      const box = document.getElementById('tv-news-container');
+      box.innerHTML = '';
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        feedMode: "all_symbols", isTransparent: true, displayMode: "regular",
+        width: "100%", height: 500, colorTheme: document.body.classList.contains('light') ? "light" : "dark", locale: "en"
+      });
+      box.appendChild(script);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        appData = await res.json();
+        localStorage.setItem('mm_cache', JSON.stringify(appData));
+      } catch (err) {
+        const cached = localStorage.getItem('mm_cache');
+        if (cached) appData = JSON.parse(cached);
+      }
+      if (appData) renderAll();
+      renderJournal();
+    }
+
+    function renderAll() {
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = UI[lang][el.dataset.i18n]);
+      document.getElementById('bookSearch').placeholder = UI[lang].search;
+      document.getElementById('banner').textContent = appData.banner[lang];
+      renderChapters();
+      renderLinks();
+      renderQuiz();
+      renderMedia();
+    }
+
+    function renderChapters() {
+      const q = document.getElementById('bookSearch').value.toLowerCase();
+      const html = appData.chapters
+        .filter(c => c.title[lang].toLowerCase().includes(q) || c.content[lang].toLowerCase().includes(q))
+        .map(c => `<div class="card"><span class="tag">${c.tag}</span><h2>${c.title[lang]}</h2><p>${c.content[lang]}</p></div>`)
+        .join('');
+      document.getElementById('chaptersList').innerHTML = html || '<div class="card"><p>No chapters found.</p></div>';
+    }
+    document.getElementById('bookSearch').addEventListener('input', renderChapters);
+
+    function renderLinks() {
+      document.getElementById('linksList').innerHTML = appData.links.map(l => `
+        <a class="card link-card" href="${l.url}" target="_blank" rel="noopener">
+          <div class="link-num">${l.num}</div>
+          <div><span class="tag">${l.category}</span><h2>${l.name} ↗</h2><p>${l.desc[lang]}</p></div>
+        </a>`).join('');
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizList').innerHTML = appData.quizzes.map((qz, i) => `
+        <div style="margin-bottom:14px;">
+          <p style="color:var(--text);font-weight:600;">${i+1}. ${qz.q[lang]}</p>
+          ${qz.options.map((opt, idx) => `<button class="quiz-opt" onclick="checkAns(this, ${idx === qz.answer})">${opt}</button>`).join('')}
+        </div>`).join('');
+    }
+    function checkAns(btn, isCorrect) {
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+
+    function renderMedia() {
+      document.getElementById('mediaList').innerHTML = appData.media.map(m => `
+        <a class="card" style="display:block;text-decoration:none;color:inherit;" href="${m.url}" target="_blank" rel="noopener">
+          <span class="tag">${m.type}</span><h2>${m.title} ↗</h2><p>${m.note[lang]}</p>
+        </a>`).join('');
+    }
+
+    function calcRisk() {
+      const cap = +document.getElementById('cap').value, pct = +document.getElementById('riskPct').value;
+      const entry = +document.getElementById('entry').value, sl = +document.getElementById('sl').value;
+      const riskAmt = cap * (pct / 100);
+      const diff = Math.abs(entry - sl);
+      if (!diff) return document.getElementById('riskResult').textContent = 'Entry & Stop Loss cannot be equal.';
+      const qty = Math.floor(riskAmt / diff);
+      document.getElementById('riskResult').innerHTML = `Max Risk: <b>₹${riskAmt.toLocaleString('en-IN')}</b><br>Buy/Sell Qty: <b>${qty} shares</b><br>Total Value: <b>₹${(qty * entry).toLocaleString('en-IN')}</b>`;
+    }
+
+    function calcSIP() {
+      const p = +document.getElementById('sipAmt').value, r = (+document.getElementById('sipRate').value / 100) / 12;
+      const n = +document.getElementById('sipYears').value * 12;
+      const invested = p * n;
+      const fv = p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      document.getElementById('sipResult').innerHTML = `Invested: <b>₹${Math.round(invested).toLocaleString('en-IN')}</b><br>Est. Value: <b>₹${Math.round(fv).toLocaleString('en-IN')}</b>`;
+    }
+
+    function addJournal() {
+      const sym = document.getElementById('jSym').value.trim();
+      const pnl = +document.getElementById('jPnl').value;
+      const note = document.getElementById('jNote').value.trim();
+      if (!sym) return;
+      const list = JSON.parse(localStorage.getItem('mm_journal') || '[]');
+      list.unshift({ id: Date.now(), sym, pnl, note, date: new Date().toLocaleDateString() });
+      localStorage.setItem('mm_journal', JSON.stringify(list));
+      document.getElementById('jSym').value = ''; document.getElementById('jPnl').value = ''; document.getElementById('jNote').value = '';
+      renderJournal();
+    }
+
+    function delJournal(id) {
+      const list = JSON.parse(localStorage.getItem('mm_journal') || '[]').filter(x => x.id !== id);
+      localStorage.setItem('mm_journal', JSON.stringify(list));
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const list = JSON.parse(localStorage.getItem('mm_journal') || '[]');
+      const total = list.reduce((s, x) => s + x.pnl, 0);
+      document.getElementById('journalList').innerHTML =
+        `<div style="margin-bottom:8px;font-weight:700;">Total P&L: <span class="${total >= 0 ? 'profit' : 'loss'}">₹${total.toLocaleString('en-IN')}</span></div>` +
+        list.map(x => `<div class="journal-item"><div><b>${x.sym}</b> (${x.date})<br><small style="color:var(--muted)">${x.note}</small></div><div><span class="${x.pnl >= 0 ? 'profit' : 'loss'}">₹${x.pnl}</span> <button onclick="delJournal(${x.id})" style="background:none;border:none;color:var(--danger);cursor:pointer;margin-left:6px;">✕</button></div></div>`).join('');
+    }
+
+    init();
+  </script>
+</body>
+</html>
